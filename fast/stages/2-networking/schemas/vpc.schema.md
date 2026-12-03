@@ -127,6 +127,7 @@
     - **subnet**: *string*
     - **automatic_connection**: *boolean*
     - **description**: *string*
+    - **ignore_producer_accept_lists**: *boolean*
     - **producer_accept_lists**: *array*
       - items: *string*
     - **producer_reject_lists**: *array*

@@ -392,6 +392,9 @@
             "description": {
               "type": "string"
             },
+            "ignore_producer_accept_lists": {
+              "type": "boolean"
+            },
             "producer_accept_lists": {
               "type": "array",
               "items": {

@@ -53,6 +53,15 @@ values:
     project: my-host-project-id
     routing_mode: GLOBAL
     timeouts: null
+  module.net-vpc-factory.module.vpcs["data-vpc-0"].google_compute_network_attachment.default_ignore_accept_lists["managed-ew1"]:
+    connection_preference: ACCEPT_MANUAL
+    description: Terraform-managed.
+    name: managed-ew1
+    producer_accept_lists: null
+    producer_reject_lists: null
+    project: my-host-project-id
+    region: europe-west1
+    timeouts: null
   module.net-vpc-factory.module.vpcs["data-vpc-0"].google_compute_route.gateway["directpath-googleapis"]:
     description: Terraform-managed.
     dest_range: 34.126.0.0/18
@@ -163,10 +172,11 @@ values:
 counts:
   google_compute_firewall: 1
   google_compute_network: 1
+  google_compute_network_attachment: 1
   google_compute_route: 5
   google_compute_subnetwork: 1
   google_network_connectivity_policy_based_route: 1
   modules: 3
-  resources: 9
+  resources: 10
 
 outputs: {}

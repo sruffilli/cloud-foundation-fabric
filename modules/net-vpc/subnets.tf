@@ -389,8 +389,11 @@ resource "google_compute_subnetwork_iam_member" "bindings" {
 }
 
 resource "google_compute_network_attachment" "default" {
-  provider    = google-beta
-  for_each    = var.network_attachments
+  provider = google-beta
+  for_each = {
+    for k, v in var.network_attachments :
+    k => v if v.ignore_producer_accept_lists != true
+  }
   project     = local.project_id
   region      = google_compute_subnetwork.subnetwork[each.value.subnet].region
   name        = each.key
@@ -403,4 +406,25 @@ resource "google_compute_network_attachment" "default" {
   ]
   producer_accept_lists = each.value.producer_accept_lists
   producer_reject_lists = each.value.producer_reject_lists
+}
+
+resource "google_compute_network_attachment" "default_ignore_accept_lists" {
+  provider = google-beta
+  for_each = {
+    for k, v in var.network_attachments :
+    k => v if v.ignore_producer_accept_lists == true
+  }
+  project               = local.project_id
+  region                = google_compute_subnetwork.subnetwork[each.value.subnet].region
+  name                  = each.key
+  description           = each.value.description
+  connection_preference = "ACCEPT_MANUAL"
+  subnetworks = [
+    google_compute_subnetwork.subnetwork[each.value.subnet].self_link
+  ]
+  producer_accept_lists = each.value.producer_accept_lists
+  producer_reject_lists = each.value.producer_reject_lists
+  lifecycle {
+    ignore_changes = [producer_accept_lists]
+  }
 }
