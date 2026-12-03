@@ -153,6 +153,8 @@ module "addresses" {
 
 The project where the network attachment is created must be either the VPC project, or a Shared VPC service project of the host owning the VPC.
 
+Set `ignore_producer_accept_lists = true` on attachments whose `producer_accept_lists` are populated out-of-band by managed service producers or external automation (only valid when `automatic_connection` is `false`). Toggling `ignore_producer_accept_lists` on an existing attachment moves it between `google_compute_network_attachment.default["<key>"]` and `google_compute_network_attachment.default_ignore_accept_lists["<key>"]`, so add a `moved` block when changing this flag on already-deployed attachments to avoid replacement.
+
 ```hcl
 module "addresses" {
   source     = "./fabric/modules/net-address"
@@ -165,9 +167,15 @@ module "addresses" {
       )
       producer_accept_lists = [var.project_id]
     }
+    gce-1 = {
+      subnet_self_link = (
+        "projects/net-host/regions/europe-west8/subnetworks/gce"
+      )
+      ignore_producer_accept_lists = true
+    }
   }
 }
-# tftest modules=1 resources=1 inventory=network-attachments.yaml
+# tftest modules=1 resources=2 inventory=network-attachments.yaml
 ```
 
 ### Use contexts
@@ -220,15 +228,15 @@ module "addresses" {
 
 | name | description | type | required | default |
 |---|---|:---:|:---:|:---:|
-| [project_id](variables.tf#L107) | Project where the addresses will be created. | <code>string</code> | ✓ |  |
+| [project_id](variables.tf#L115) | Project where the addresses will be created. | <code>string</code> | ✓ |  |
 | [context](variables.tf#L17) | Context-specific interpolations. | <code>object&#40;&#123;&#8230;&#125;&#41;</code> |  | <code>&#123;&#125;</code> |
 | [external_addresses](variables.tf#L29) | Map of external addresses, keyed by name. | <code>map&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#123;&#125;</code> |
 | [global_addresses](variables.tf#L56) | List of global addresses to create. | <code>map&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#123;&#125;</code> |
 | [internal_addresses](variables.tf#L66) | Map of internal addresses to create, keyed by name. | <code>map&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#123;&#125;</code> |
 | [ipsec_interconnect_addresses](variables.tf#L81) | Map of internal addresses used for HPA VPN over Cloud Interconnect. | <code>map&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#123;&#125;</code> |
 | [network_attachments](variables.tf#L94) | PSC network attachments, names as keys. | <code>map&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#123;&#125;</code> |
-| [psa_addresses](variables.tf#L112) | Map of internal addresses used for Private Service Access. | <code>map&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#123;&#125;</code> |
-| [psc_addresses](variables.tf#L124) | Map of global internal addresses used for Private Service Connect. | <code>map&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#123;&#125;</code> |
+| [psa_addresses](variables.tf#L120) | Map of internal addresses used for Private Service Access. | <code>map&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#123;&#125;</code> |
+| [psc_addresses](variables.tf#L132) | Map of global internal addresses used for Private Service Connect. | <code>map&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#123;&#125;</code> |
 
 ## Outputs
 
@@ -239,8 +247,8 @@ module "addresses" {
 | [internal_addresses](outputs.tf#L33) | Allocated internal addresses. |  |
 | [ipsec_interconnect_addresses](outputs.tf#L41) | Allocated internal addresses for HA VPN over Cloud Interconnect. |  |
 | [network_attachment_ids](outputs.tf#L49) | IDs of network attachments. |  |
-| [psa_addresses](outputs.tf#L57) | Allocated internal addresses for PSA endpoints. |  |
-| [psc_addresses](outputs.tf#L65) | Allocated internal addresses for PSC endpoints. |  |
+| [psa_addresses](outputs.tf#L59) | Allocated internal addresses for PSA endpoints. |  |
+| [psc_addresses](outputs.tf#L67) | Allocated internal addresses for PSC endpoints. |  |
 
 ## Fixtures
 

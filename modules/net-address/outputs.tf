@@ -49,8 +49,10 @@ output "ipsec_interconnect_addresses" {
 output "network_attachment_ids" {
   description = "IDs of network attachments."
   value = {
-    for k, v in google_compute_network_attachment.default :
-    k => v.id
+    for k, v in merge(
+      google_compute_network_attachment.default,
+      google_compute_network_attachment.default_ignore_accept_lists
+    ) : k => v.id
   }
 }
 
