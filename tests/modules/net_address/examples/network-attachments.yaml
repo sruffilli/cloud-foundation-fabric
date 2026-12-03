@@ -25,10 +25,21 @@ values:
     subnetworks:
     - https://www.googleapis.com/compute/v1/projects/net-host/regions/europe-west8/subnetworks/gce
     timeouts: null
+  module.addresses.google_compute_network_attachment.default_ignore_accept_lists["gce-1"]:
+    connection_preference: ACCEPT_MANUAL
+    description: Terraform-managed.
+    name: gce-1
+    producer_accept_lists: null
+    producer_reject_lists: null
+    project: project-id
+    region: europe-west8
+    subnetworks:
+    - https://www.googleapis.com/compute/v1/projects/net-host/regions/europe-west8/subnetworks/gce
+    timeouts: null
 
 counts:
-  google_compute_network_attachment: 1
+  google_compute_network_attachment: 2
   modules: 1
-  resources: 1
+  resources: 2
 
 outputs: {}

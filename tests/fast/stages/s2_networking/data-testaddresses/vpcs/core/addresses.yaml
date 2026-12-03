@@ -36,3 +36,6 @@ network_attachments:
   # 6. PSC Network Attachment (Producer side)
   test-na:
     subnet_self_link: projects/test-project/regions/europe-west1/subnetworks/core-default
+  test-na-ignore:
+    subnet_self_link: projects/test-project/regions/europe-west1/subnetworks/core-default
+    ignore_producer_accept_lists: true

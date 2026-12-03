@@ -125,6 +125,7 @@
           "subnet_self_link": { "type": "string" },
           "automatic_connection": { "type": "boolean" },
           "description": { "type": "string" },
+          "ignore_producer_accept_lists": { "type": "boolean" },
           "producer_accept_lists": { "type": "array", "items": { "type": "string" } },
           "producer_reject_lists": { "type": "array", "items": { "type": "string" } }
         }

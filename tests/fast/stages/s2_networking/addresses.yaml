@@ -13,6 +13,18 @@
 # limitations under the License.
 
 values:
+  module.vpc-addresses["core"].google_compute_network_attachment.default["test-na"]:
+    connection_preference: ACCEPT_MANUAL
+    name: test-na
+    region: europe-west1
+    subnetworks:
+    - https://www.googleapis.com/compute/v1/projects/test-project/regions/europe-west1/subnetworks/core-default
+  module.vpc-addresses["core"].google_compute_network_attachment.default_ignore_accept_lists["test-na-ignore"]:
+    connection_preference: ACCEPT_MANUAL
+    name: test-na-ignore
+    region: europe-west1
+    subnetworks:
+    - https://www.googleapis.com/compute/v1/projects/test-project/regions/europe-west1/subnetworks/core-default
   module.vpc-psc-endpoints["core"].google_compute_forwarding_rule.published_services["psc-reg-fr"]:
     region: europe-west1
     target: projects/producer-project/regions/europe-west1/serviceAttachments/my-sa
@@ -50,7 +62,7 @@ counts:
   google_compute_global_address: 3
   google_compute_global_forwarding_rule: 1
   google_compute_network: 1
-  google_compute_network_attachment: 1
+  google_compute_network_attachment: 2
   google_compute_route: 4
   google_compute_subnetwork: 1
   google_dns_managed_zone: 1
@@ -60,5 +72,5 @@ counts:
   google_network_connectivity_regional_endpoint: 1
   google_storage_bucket_object: 2
   modules: 8
-  resources: 26
+  resources: 27
   terraform_data: 2

@@ -37,8 +37,11 @@ locals {
 }
 
 resource "google_compute_network_attachment" "default" {
-  provider              = google-beta
-  for_each              = local.network_attachments
+  provider = google-beta
+  for_each = {
+    for k, v in local.network_attachments :
+    k => v if !v.ignore_producer_accept_lists
+  }
   name                  = each.key
   project               = local.project_id
   description           = each.value.description
@@ -57,6 +60,35 @@ resource "google_compute_network_attachment" "default" {
     ? "ACCEPT_AUTOMATIC"
     : "ACCEPT_MANUAL"
   )
+}
+
+resource "google_compute_network_attachment" "default_ignore_accept_lists" {
+  provider = google-beta
+  for_each = {
+    for k, v in local.network_attachments :
+    k => v if v.ignore_producer_accept_lists
+  }
+  name                  = each.key
+  project               = local.project_id
+  description           = each.value.description
+  producer_accept_lists = each.value.producer_accept_lists
+  producer_reject_lists = each.value.producer_reject_lists
+  region = lookup(
+    local.ctx.locations, each.value.region, each.value.region
+  )
+  subnetworks = [lookup(
+    local.ctx.subnets,
+    each.value.subnet_self_link,
+    each.value.subnet_self_link
+  )]
+  connection_preference = (
+    each.value.automatic_connection
+    ? "ACCEPT_AUTOMATIC"
+    : "ACCEPT_MANUAL"
+  )
+  lifecycle {
+    ignore_changes = [producer_accept_lists]
+  }
 }
 
 resource "google_compute_global_address" "psc" {
