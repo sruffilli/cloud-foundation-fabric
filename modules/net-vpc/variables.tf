@@ -222,14 +222,24 @@ variable "name" {
 variable "network_attachments" {
   description = "PSC network attachments, names as keys."
   type = map(object({
-    subnet                = string
-    automatic_connection  = optional(bool, false)
-    description           = optional(string, "Terraform-managed.")
-    producer_accept_lists = optional(list(string))
-    producer_reject_lists = optional(list(string))
+    subnet                       = string
+    automatic_connection         = optional(bool, false)
+    description                  = optional(string, "Terraform-managed.")
+    ignore_producer_accept_lists = optional(bool, false)
+    producer_accept_lists        = optional(list(string))
+    producer_reject_lists        = optional(list(string))
   }))
   nullable = false
   default  = {}
+  validation {
+    condition = alltrue([
+      for k, v in var.network_attachments : !(
+        v.automatic_connection == true &&
+        v.ignore_producer_accept_lists == true
+      )
+    ])
+    error_message = "Cannot set ignore_producer_accept_lists when automatic_connection is true."
+  }
 }
 
 variable "peering_config" {

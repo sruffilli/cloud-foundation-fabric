@@ -32,13 +32,22 @@ values:
     project: project-id
     region: europe-west2
     timeouts: null
+  module.vpc.google_compute_network_attachment.default_ignore_accept_lists["prod-ew1-managed"]:
+    connection_preference: ACCEPT_MANUAL
+    description: Terraform-managed.
+    name: prod-ew1-managed
+    producer_accept_lists: null
+    producer_reject_lists: null
+    project: project-id
+    region: europe-west1
+    timeouts: null
 
 counts:
   google_compute_network: 1
-  google_compute_network_attachment: 2
+  google_compute_network_attachment: 3
   google_compute_route: 3
   google_compute_subnetwork: 2
   modules: 1
-  resources: 8
+  resources: 9
 
 outputs: {}

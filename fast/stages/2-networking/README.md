@@ -246,7 +246,7 @@ recordsets:
       - $addresses:hub/regional_apis/aiplatform-eu
 ```
 
-When configuring PSC `network_attachments` in a VPC's `.config.yaml`, `automatic_connection: true` (`ACCEPT_AUTOMATIC`) rejects `producer_reject_lists` when managed service producers retain connected endpoints after teardown. Keep `automatic_connection: false` (`ACCEPT_MANUAL`, the default) where teardown control matters.
+When configuring PSC `network_attachments` in a VPC's `.config.yaml`, `automatic_connection: true` (`ACCEPT_AUTOMATIC`) rejects `producer_reject_lists` when managed service producers retain connected endpoints after teardown. Keep `automatic_connection: false` (`ACCEPT_MANUAL`, the default) where teardown control matters, and set `ignore_producer_accept_lists: true` to prevent drift when managed service producers append tenant projects to `producer_accept_lists`.
 
 ### DNS
 

@@ -430,6 +430,8 @@ module "vpc" {
 
 [Network attachments](https://cloud.google.com/vpc/docs/about-network-attachments) are only supported for subnets directly managed by the module. To create network attachments in service projects, refer to the [`net-address`](../net-address/) module documentation.
 
+For `ACCEPT_MANUAL` attachments (`automatic_connection = false`) where Google-managed service producers append tenant projects to `producer_accept_lists` out of band, set `ignore_producer_accept_lists = true` to ignore drift on `producer_accept_lists` while keeping `producer_reject_lists` managed for teardown. Toggling `ignore_producer_accept_lists` on an existing attachment moves state between `google_compute_network_attachment.default` and `google_compute_network_attachment.default_ignore_accept_lists`, so add a `moved` block to avoid replacement.
+
 ```hcl
 module "vpc" {
   source     = "./fabric/modules/net-vpc"
@@ -441,6 +443,10 @@ module "vpc" {
       producer_accept_lists = [
         "my-project-1"
       ]
+    }
+    prod-ew1-managed = {
+      subnet                       = "europe-west1/production"
+      ignore_producer_accept_lists = true
     }
     prod-ew2 = {
       subnet               = "europe-west2/production"
@@ -460,7 +466,7 @@ module "vpc" {
     }
   ]
 }
-# tftest modules=1 resources=8 inventory=network-attachments.yaml
+# tftest modules=1 resources=9 inventory=network-attachments.yaml
 ```
 
 ### DNS Policies
@@ -1024,7 +1030,7 @@ secondary_ip_ranges:
 | name | description | type | required | default |
 |---|---|:---:|:---:|:---:|
 | [name](variables.tf#L217) | The name of the network being created. | <code>string</code> | ✓ |  |
-| [project_id](variables.tf#L295) | The ID of the project where this VPC will be created. | <code>string</code> | ✓ |  |
+| [project_id](variables.tf#L305) | The ID of the project where this VPC will be created. | <code>string</code> | ✓ |  |
 | [auto_create_subnetworks](variables.tf#L17) | Set to true to create an auto mode subnet, defaults to custom mode. | <code>bool</code> |  | <code>false</code> |
 | [bgp_config](variables.tf#L23) | Optional BGP path selection configuration. | <code>object&#40;&#123;&#8230;&#125;&#41;</code> |  | <code>null</code> |
 | [context](variables.tf#L47) | Context-specific interpolations. | <code>object&#40;&#123;&#8230;&#125;&#41;</code> |  | <code>&#123;&#125;</code> |
@@ -1039,19 +1045,19 @@ secondary_ip_ranges:
 | [ipv6_config](variables.tf#L201) | Optional IPv6 configuration for this network. | <code>object&#40;&#123;&#8230;&#125;&#41;</code> |  | <code>&#123;&#125;</code> |
 | [mtu](variables.tf#L211) | Maximum Transmission Unit in bytes. The minimum value for this field is 1460 (the default) and the maximum value is 1500 bytes. | <code>number</code> |  | <code>null</code> |
 | [network_attachments](variables.tf#L222) | PSC network attachments, names as keys. | <code>map&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#123;&#125;</code> |
-| [peering_config](variables.tf#L235) | VPC peering configuration. | <code>object&#40;&#123;&#8230;&#125;&#41;</code> |  | <code>null</code> |
-| [policy_based_routes](variables.tf#L246) | Policy based routes, keyed by name. | <code>map&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#123;&#125;</code> |
-| [psa_configs](variables.tf#L300) | The Private Service Access configuration. | <code>list&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#91;&#93;</code> |
-| [routes](variables.tf#L332) | Network routes, keyed by name. | <code>map&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#123;&#125;</code> |
-| [routing_mode](variables.tf#L354) | The network routing mode (default 'GLOBAL'). | <code>string</code> |  | <code>&#34;GLOBAL&#34;</code> |
-| [service_connection_policies](variables.tf#L364) | Service connection policies, keyed by name. | <code>map&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#123;&#125;</code> |
-| [shared_vpc_host](variables.tf#L406) | Enable shared VPC for this project. | <code>bool</code> |  | <code>false</code> |
-| [shared_vpc_service_projects](variables.tf#L412) | Shared VPC service projects to register with this host. | <code>list&#40;string&#41;</code> |  | <code>&#91;&#93;</code> |
-| [subnets](variables.tf#L418) | Subnet configuration. | <code>list&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#91;&#93;</code> |
-| [subnets_private_nat](variables.tf#L501) | List of private NAT subnets. | <code>list&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#91;&#93;</code> |
-| [subnets_proxy_only](variables.tf#L521) | List of proxy-only subnets for Regional HTTPS or Internal HTTPS load balancers. Note: Only one proxy-only subnet for each VPC network in each region can be active. | <code>list&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#91;&#93;</code> |
-| [subnets_psc](variables.tf#L555) | List of subnets for Private Service Connect service producers. | <code>list&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#91;&#93;</code> |
-| [vpc_reuse](variables.tf#L595) | Reuse existing VPC if not null. If the network_id number is not passed in, a data source is used. | <code>object&#40;&#123;&#8230;&#125;&#41;</code> |  | <code>null</code> |
+| [peering_config](variables.tf#L245) | VPC peering configuration. | <code>object&#40;&#123;&#8230;&#125;&#41;</code> |  | <code>null</code> |
+| [policy_based_routes](variables.tf#L256) | Policy based routes, keyed by name. | <code>map&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#123;&#125;</code> |
+| [psa_configs](variables.tf#L310) | The Private Service Access configuration. | <code>list&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#91;&#93;</code> |
+| [routes](variables.tf#L342) | Network routes, keyed by name. | <code>map&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#123;&#125;</code> |
+| [routing_mode](variables.tf#L364) | The network routing mode (default 'GLOBAL'). | <code>string</code> |  | <code>&#34;GLOBAL&#34;</code> |
+| [service_connection_policies](variables.tf#L374) | Service connection policies, keyed by name. | <code>map&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#123;&#125;</code> |
+| [shared_vpc_host](variables.tf#L416) | Enable shared VPC for this project. | <code>bool</code> |  | <code>false</code> |
+| [shared_vpc_service_projects](variables.tf#L422) | Shared VPC service projects to register with this host. | <code>list&#40;string&#41;</code> |  | <code>&#91;&#93;</code> |
+| [subnets](variables.tf#L428) | Subnet configuration. | <code>list&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#91;&#93;</code> |
+| [subnets_private_nat](variables.tf#L511) | List of private NAT subnets. | <code>list&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#91;&#93;</code> |
+| [subnets_proxy_only](variables.tf#L531) | List of proxy-only subnets for Regional HTTPS or Internal HTTPS load balancers. Note: Only one proxy-only subnet for each VPC network in each region can be active. | <code>list&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#91;&#93;</code> |
+| [subnets_psc](variables.tf#L565) | List of subnets for Private Service Connect service producers. | <code>list&#40;object&#40;&#123;&#8230;&#125;&#41;&#41;</code> |  | <code>&#91;&#93;</code> |
+| [vpc_reuse](variables.tf#L605) | Reuse existing VPC if not null. If the network_id number is not passed in, a data source is used. | <code>object&#40;&#123;&#8230;&#125;&#41;</code> |  | <code>null</code> |
 
 ## Outputs
 
@@ -1065,19 +1071,19 @@ secondary_ip_ranges:
 | [name](outputs.tf#L51) | Network name. |  |
 | [network](outputs.tf#L63) | Network resource. |  |
 | [network_attachment_ids](outputs.tf#L75) | IDs of network attachments. |  |
-| [network_id](outputs.tf#L83) | Numeric network id. |  |
-| [project_id](outputs.tf#L95) | Project ID containing the network. Use this when you need to create resources *after* the VPC is fully set up (e.g. subnets created, shared VPC service projects attached, Private Service Networking configured). |  |
-| [self_link](outputs.tf#L108) | Network self link. |  |
-| [service_connection_policies](outputs.tf#L120) | Service connection policy resources. |  |
-| [service_connection_policy_ids](outputs.tf#L125) | Service connection policy IDs. |  |
-| [subnet_ids](outputs.tf#L130) | Map of subnet IDs keyed by name. |  |
-| [subnet_ips](outputs.tf#L139) | Map of subnet address ranges keyed by name. |  |
-| [subnet_ipv6_external_prefixes](outputs.tf#L146) | Map of subnet external IPv6 prefixes keyed by name. |  |
-| [subnet_regions](outputs.tf#L154) | Map of subnet regions keyed by name. |  |
-| [subnet_secondary_ranges](outputs.tf#L161) | Map of subnet secondary ranges keyed by name. |  |
-| [subnet_self_links](outputs.tf#L172) | Map of subnet self links keyed by name. |  |
-| [subnets](outputs.tf#L181) | Subnet resources. |  |
-| [subnets_private_nat](outputs.tf#L190) | Private NAT subnet resources. |  |
-| [subnets_proxy_only](outputs.tf#L195) | L7 ILB or L7 Regional LB subnet resources. |  |
-| [subnets_psc](outputs.tf#L200) | Private Service Connect subnet resources. |  |
+| [network_id](outputs.tf#L86) | Numeric network id. |  |
+| [project_id](outputs.tf#L98) | Project ID containing the network. Use this when you need to create resources *after* the VPC is fully set up (e.g. subnets created, shared VPC service projects attached, Private Service Networking configured). |  |
+| [self_link](outputs.tf#L111) | Network self link. |  |
+| [service_connection_policies](outputs.tf#L123) | Service connection policy resources. |  |
+| [service_connection_policy_ids](outputs.tf#L128) | Service connection policy IDs. |  |
+| [subnet_ids](outputs.tf#L133) | Map of subnet IDs keyed by name. |  |
+| [subnet_ips](outputs.tf#L142) | Map of subnet address ranges keyed by name. |  |
+| [subnet_ipv6_external_prefixes](outputs.tf#L149) | Map of subnet external IPv6 prefixes keyed by name. |  |
+| [subnet_regions](outputs.tf#L157) | Map of subnet regions keyed by name. |  |
+| [subnet_secondary_ranges](outputs.tf#L164) | Map of subnet secondary ranges keyed by name. |  |
+| [subnet_self_links](outputs.tf#L175) | Map of subnet self links keyed by name. |  |
+| [subnets](outputs.tf#L184) | Subnet resources. |  |
+| [subnets_private_nat](outputs.tf#L193) | Private NAT subnet resources. |  |
+| [subnets_proxy_only](outputs.tf#L198) | L7 ILB or L7 Regional LB subnet resources. |  |
+| [subnets_psc](outputs.tf#L203) | Private Service Connect subnet resources. |  |
 <!-- END TFDOC -->

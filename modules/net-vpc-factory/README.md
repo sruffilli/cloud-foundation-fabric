@@ -216,6 +216,10 @@ bgp_config:
   always_compare_med: true
   best_path_selection_mode: STANDARD
   inter_region_cost: ADD_COST_TO_MED
+network_attachments:
+  managed-ew1:
+    subnet: europe-west1/primary-subnet
+    ignore_producer_accept_lists: true
 routes:
   gateway:
     dest_range: 8.8.8.8/32
