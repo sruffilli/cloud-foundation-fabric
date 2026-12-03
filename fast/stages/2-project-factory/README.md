@@ -331,6 +331,8 @@ Project-level organization policies and tag bindings are created after the proje
 
 An exception that must be in place for one of those resources to be created, for example an allowed issuer in `iam.workloadIdentityPoolProviders` for the project's own providers, or the tag binding that a conditional policy matches on, cannot be introduced in the same change as the resources that need it. Organization policies can also take several minutes to become effective, so a single apply would not work even if they were created first: apply the exception first, at folder or project level, and add the resources that need it in a later change.
 
+When retiring individual projects selectively, set `deletion_policy: PREVENT` on sibling projects that hold out-of-band state or commercial licenses to guard against accidental deletion. If the retiring project manages non-empty GCS buckets (such as an automation state bucket) with `force_destroy: false`, retire it in two applies: first set `force_destroy: true` on the retiring project's buckets and apply, then remove the retiring project YAML file along with any cross-project references (such as shared IAM bindings or automation resources) and apply again.
+
 ### Automation Resources for Projects
 
 When created projects are meant to be managed via IaC downstream, an initial set of automation resources can be created in a "controlling project". The preferred pattern is to first create one or more controlling projects for the project factory, and then leverage them for service account and GCS bucket creation.
@@ -378,6 +380,9 @@ automation:
         - $iam_principals:service_accounts/dev-ta-app-0/automation/ro
         - group:devops@example.org
 ```
+
+> [!NOTE]
+> Newly created per-project automation service accounts and impersonation bindings (`roles/iam.serviceAccountTokenCreator`) can take up to 2 minutes to propagate across Google Cloud IAM. If a downstream stage fails immediately with permission errors when impersonating a newly provisioned service account, wait briefly and retry.
 
 ### Generated provider and Terraform variables for projects
 
