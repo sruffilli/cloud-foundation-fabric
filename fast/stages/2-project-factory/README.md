@@ -20,6 +20,7 @@
   - [Generated provider and Terraform variables for projects](#generated-provider-and-terraform-variables-for-projects)
     - [Individual output files](#individual-output-files)
     - [Pattern-defined output files](#pattern-defined-output-files)
+    - [Custom tfvars templates](#custom-tfvars-templates)
   - [Scaling with workspaces](#scaling-with-workspaces)
 - [Files](#files)
 - [Variables](#variables)
@@ -442,8 +443,11 @@ output_files:
       # at least one of the ro or rw matches needs to be defined
       ro: automation/ro
       rw: automation/rw
-    # which bucket is used for the provider backend
+    # which bucket is used for the provider backend, or $storage_buckets:_self_/<bucket-key>
+    # for per-project buckets
     storage_bucket: $storage_buckets:iac-0/iac-shared-state
+    # set the project key as backend prefix by default, disable for per-project buckets
+    # set_prefix: true
     # create managed folders in the bucket by default and set IAM on them
     # storage_folders_create: true
 ```
@@ -480,10 +484,55 @@ Using the second example, these file names will be in the local filesystem (the 
 - `~/fast-config/projects/providers/dev-foo-0-rw-providers.tf`
 - `~/fast-config/projects/tfvars/dev-foo-0.auto.tfvars.json`
 
+To resolve a dedicated state bucket created inside each project instead of a single shared state bucket, set `providers_pattern.storage_bucket` to `$storage_buckets:_self_/<bucket-key>` (for example `$storage_buckets:_self_/tfstate` or `$storage_buckets:_self_/automation/tf-state`):
+
+- each project resolves `$storage_buckets:<project-key>/<bucket-key>` against the merged stage and factory storage buckets map
+- projects that do not define `<bucket-key>` are skipped without emitting provider or tfvars files
+- managed folder creation is skipped automatically when `_self_` is used
+- set `set_prefix: false` alongside `_self_` when each per-project bucket stores state at the bucket root
+
 Pattern-based files make specific assumptions:
 
 - service accounts can only refer to project-factory generated service accounts in each project definition
-- the backend prefix is always set, as the same bucket is used for all provider files
+- the backend prefix is set by default (`set_prefix: true`), and can be disabled with `set_prefix: false` when using per-project state buckets
+
+#### Custom tfvars templates
+
+By default, each generated tfvars file is written as `<project-key>.auto.tfvars.json` containing the JSON-encoded project output from `module.factory.projects[<project-key>]`. To render custom per-project tfvars files instead, set `output_files.tfvars_template_path` (resolved relative to the stage root via `pathexpand`) and optionally `output_files.tfvars_extension` (defaults to `.auto.tfvars.json`, must match `^\.[a-zA-Z0-9._-]+$`).
+
+```yaml
+output_files:
+  storage_bucket: $storage_buckets:iac-0/iac-shared-outputs
+  tfvars_template_path: datasets/classic/tfvars.tpl
+  tfvars_extension: .auto.tfvars
+```
+
+For example, a `datasets/classic/tfvars.tpl` template can map project attributes and stage-level networking and location context directly into a downstream root module's variable schema:
+
+```hcl
+# datasets/classic/tfvars.tpl
+project_id        = "${project.project_id}"
+project_key       = "${project_key}"
+region            = "${locations["default"]}"
+vpc_self_links    = ${jsonencode(vpc_self_links)}
+subnet_self_links = ${jsonencode(subnet_self_links)}
+```
+
+The template is rendered via `templatestring()` once per project with the following variables:
+
+| Variable | Description |
+|---|---|
+| `project` | Project output object (`module.factory.projects[project_key]`). |
+| `project_key` | Factory key of the project. |
+| `prefix` | Stage `var.prefix`. |
+| `organization` | Stage `var.organization`. |
+| `host_project_ids` | Stage `var.host_project_ids`. |
+| `vpc_self_links` | Stage `var.vpc_self_links`. |
+| `subnet_self_links` | Stage `var.subnet_self_links` (`map(map(string))`). |
+| `locations` | Merged stage and defaults `context.locations`. |
+| `kms_keys` | Merged `var.kms_keys` and `context.kms_keys`. |
+| `storage_buckets` | Merged `var.storage_buckets` and `module.factory.storage_buckets`. |
+| `service_accounts` | Stage `var.service_accounts`. |
 
 ### Scaling with workspaces
 
