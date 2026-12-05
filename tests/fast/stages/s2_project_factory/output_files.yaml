@@ -44,38 +44,6 @@ values:
     source: null
     temporary_hold: null
     timeouts: null
-  google_storage_bucket_object.providers["app-2-ro"]:
-    bucket: test-iac-0-outputs
-    cache_control: null
-    content: "/**\n * Copyright 2022 Google LLC\n *\n * Licensed under the Apache\
-      \ License, Version 2.0 (the \"License\");\n * you may not use this file except\
-      \ in compliance with the License.\n * You may obtain a copy of the License at\n\
-      \ *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required\
-      \ by applicable law or agreed to in writing, software\n * distributed under\
-      \ the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR\
-      \ CONDITIONS OF ANY KIND, either express or implied.\n * See the License for\
-      \ the specific language governing permissions and\n * limitations under the\
-      \ License.\n */\n\nterraform {\n  backend \"gcs\" {\n    bucket            \
-      \          = \"test-iac-0-stage-state\"\n    impersonate_service_account = \"\
-      deploy-ro@test-app-2.iam.gserviceaccount.com\"\n    prefix = \"app-2-ro\"\n\
-      \  }\n}\nprovider \"google\" {\n  impersonate_service_account = \"deploy-ro@test-app-2.iam.gserviceaccount.com\"\
-      \n}\nprovider \"google-beta\" {\n  impersonate_service_account = \"deploy-ro@test-app-2.iam.gserviceaccount.com\"\
-      \n}\n"
-    content_disposition: null
-    content_encoding: null
-    content_language: null
-    contexts: []
-    customer_encryption: []
-    deletion_policy: DELETE
-    detect_md5hash: null
-    event_based_hold: null
-    force_empty_content_type: null
-    metadata: null
-    name: providers/app-2-ro-providers.tf
-    retention: []
-    source: null
-    temporary_hold: null
-    timeouts: null
   google_storage_bucket_object.providers["app-2-rw"]:
     bucket: test-iac-0-outputs
     cache_control: null
@@ -88,10 +56,9 @@ values:
       \ CONDITIONS OF ANY KIND, either express or implied.\n * See the License for\
       \ the specific language governing permissions and\n * limitations under the\
       \ License.\n */\n\nterraform {\n  backend \"gcs\" {\n    bucket            \
-      \          = \"test-iac-0-stage-state\"\n    impersonate_service_account = \"\
-      deploy-rw@test-app-2.iam.gserviceaccount.com\"\n    prefix = \"app-2-rw\"\n\
-      \  }\n}\nprovider \"google\" {\n  impersonate_service_account = \"deploy-rw@test-app-2.iam.gserviceaccount.com\"\
-      \n}\nprovider \"google-beta\" {\n  impersonate_service_account = \"deploy-rw@test-app-2.iam.gserviceaccount.com\"\
+      \          = \"test-app-2-tfstate\"\n    impersonate_service_account = \"iac-rw@test-app-2.iam.gserviceaccount.com\"\
+      \n  }\n}\nprovider \"google\" {\n  impersonate_service_account = \"iac-rw@test-app-2.iam.gserviceaccount.com\"\
+      \n}\nprovider \"google-beta\" {\n  impersonate_service_account = \"iac-rw@test-app-2.iam.gserviceaccount.com\"\
       \n}\n"
     content_disposition: null
     content_encoding: null
@@ -236,6 +203,34 @@ values:
     uniform_bucket_level_access: true
     versioning:
     - enabled: false
+  module.factory.module.buckets["app-2/tfstate"].google_storage_bucket.bucket[0]:
+    autoclass: []
+    cors: []
+    custom_placement_config: []
+    default_event_based_hold: null
+    deletion_policy: DELETE
+    effective_labels:
+      goog-terraform-provisioned: 'true'
+    enable_object_retention: null
+    encryption: []
+    force_destroy: false
+    hierarchical_namespace: []
+    ip_filter: []
+    labels: null
+    lifecycle_rule: []
+    location: EUROPE-WEST1
+    logging: []
+    name: test-app-2-tfstate
+    project: test-app-2
+    requester_pays: null
+    retention_policy: []
+    storage_class: STANDARD
+    terraform_labels:
+      goog-terraform-provisioned: 'true'
+    timeouts: null
+    uniform_bucket_level_access: true
+    versioning:
+    - enabled: false
   module.factory.module.projects["app-0"].google_project.project[0]:
     auto_create_network: false
     billing_account: 000000-111111-222222
@@ -303,26 +298,15 @@ values:
     member: serviceAccount:iac-rw@test-app-1.iam.gserviceaccount.com
     project: test-app-1
     timeouts: null
-  module.factory.module.service-accounts["app-2/deploy-ro"].google_service_account.service_account[0]:
-    account_id: deploy-ro
+  module.factory.module.service-accounts["app-2/iac-rw"].google_service_account.service_account[0]:
+    account_id: iac-rw
     create_ignore_already_exists: null
     deletion_policy: DELETE
     description: null
     disabled: false
     display_name: Terraform-managed.
-    email: deploy-ro@test-app-2.iam.gserviceaccount.com
-    member: serviceAccount:deploy-ro@test-app-2.iam.gserviceaccount.com
-    project: test-app-2
-    timeouts: null
-  module.factory.module.service-accounts["app-2/deploy-rw"].google_service_account.service_account[0]:
-    account_id: deploy-rw
-    create_ignore_already_exists: null
-    deletion_policy: DELETE
-    description: null
-    disabled: false
-    display_name: Terraform-managed.
-    email: deploy-rw@test-app-2.iam.gserviceaccount.com
-    member: serviceAccount:deploy-rw@test-app-2.iam.gserviceaccount.com
+    email: iac-rw@test-app-2.iam.gserviceaccount.com
+    member: serviceAccount:iac-rw@test-app-2.iam.gserviceaccount.com
     project: test-app-2
     timeouts: null
   module.factory.terraform_data.defaults_preconditions:
@@ -336,11 +320,11 @@ values:
 
 counts:
   google_project: 3
-  google_service_account: 4
-  google_storage_bucket: 1
-  google_storage_bucket_object: 6
+  google_service_account: 3
+  google_storage_bucket: 2
+  google_storage_bucket_object: 5
   modules: 9
-  resources: 16
+  resources: 15
   terraform_data: 2
 
 outputs:

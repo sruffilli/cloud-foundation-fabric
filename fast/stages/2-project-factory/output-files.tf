@@ -91,7 +91,6 @@ locals {
           )
         )
         storage_bucket = lookup(v, "storage_bucket", null)
-        tfvars_project = lookup(v, "tfvars_project", null)
       }
     },
     # pattern providers, read-only service account
@@ -103,7 +102,6 @@ locals {
         )
         service_account = v.ro
         storage_bucket  = v.bucket
-        tfvars_project  = null
       } if v.bucket != null && v.ro != null
     },
     # pattern providers, read-write service account
@@ -115,7 +113,6 @@ locals {
         )
         service_account = v.rw
         storage_bucket  = v.bucket
-        tfvars_project  = null
       } if v.bucket != null && v.rw != null
     }
   )
@@ -208,16 +205,10 @@ locals {
     ".auto.tfvars.json"
   )
   # tfvars files are generated for each project that has a providers file
-  of_tfvars_projects = distinct(concat(
-    [
-      for k, v in local._of_p_projects : k
-      if v.bucket != null && (v.ro != null || v.rw != null)
-    ],
-    [
-      for k, v in local.of_providers : v.tfvars_project
-      if v.tfvars_project != null
-    ]
-  ))
+  of_tfvars_projects = distinct([
+    for k, v in local._of_p_projects : k
+    if v.bucket != null && (v.ro != null || v.rw != null)
+  ])
   of_tfvars_template = (
     local.of_paths.tfvars_template == null
     ? null

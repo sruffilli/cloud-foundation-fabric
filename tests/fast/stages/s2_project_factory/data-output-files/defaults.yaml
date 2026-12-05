@@ -32,12 +32,3 @@ output_files:
     set_prefix: false
     service_accounts_match:
       rw: iac-rw
-  providers:
-    app-2-ro:
-      storage_bucket: $storage_buckets:iac-0/iac-stage-state
-      service_account: $iam_principals:service_accounts/app-2/deploy-ro
-      tfvars_project: app-2
-    app-2-rw:
-      storage_bucket: $storage_buckets:iac-0/iac-stage-state
-      service_account: $iam_principals:service_accounts/app-2/deploy-rw
-      tfvars_project: app-2

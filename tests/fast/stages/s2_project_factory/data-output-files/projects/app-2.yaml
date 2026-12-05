@@ -16,5 +16,6 @@
 
 parent: $folder_ids:teams
 service_accounts:
-  deploy-ro: {}
-  deploy-rw: {}
+  iac-rw: {}
+buckets:
+  tfstate: {}

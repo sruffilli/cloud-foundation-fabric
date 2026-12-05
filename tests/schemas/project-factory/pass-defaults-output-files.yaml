@@ -27,4 +27,3 @@ output_files:
     app-0-rw:
       storage_bucket: $storage_buckets:iac-0/iac-stage-state
       service_account: $iam_principals:service_accounts/app-0/automation/rw
-      tfvars_project: app-0

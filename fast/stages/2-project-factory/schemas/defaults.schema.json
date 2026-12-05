@@ -889,9 +889,6 @@
                 },
                 "storage_bucket": {
                   "type": "string"
-                },
-                "tfvars_project": {
-                  "type": "string"
                 }
               }
             }

@@ -263,7 +263,6 @@
       - ⁺**service_account**: *string*
       - **set_prefix**: *boolean*
       - ⁺**storage_bucket**: *string*
-      - **tfvars_project**: *string*
 
 ## Definitions
 
