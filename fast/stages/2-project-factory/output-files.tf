@@ -27,7 +27,10 @@ locals {
     p_folders_create = try(local._of_p.storage_folders_create, true)
     p_ro             = try(local._of_p.service_accounts_match.ro, null)
     p_rw             = try(local._of_p.service_accounts_match.rw, null)
-    providers        = try(local.defaults.output_files.providers, {})
+    p_set_billing_project = coalesce(
+      try(local._of_p.set_billing_project, null), false
+    )
+    providers = try(local.defaults.output_files.providers, {})
   }
   _of_p_use = local._of.p_bucket != null && (
     local._of.p_ro != null || local._of.p_rw != null
@@ -48,12 +51,14 @@ locals {
     # single providers
     {
       for k, v in local._of.providers : k => {
-        filename = "${local._of_ws_prefix}${k}"
+        billing_project = lookup(v, "billing_project", null)
+        filename        = "${local._of_ws_prefix}${k}"
         prefix = (
           lookup(v, "set_prefix", true) == true
           ? "${local._of_ws_prefix}${k}"
           : null
         )
+        project_id = null
         # single providers can reference external service accounts
         service_account = lookup(
           local.of_service_accounts, v.service_account, v.service_account
@@ -64,8 +69,14 @@ locals {
     # pattern providers, read-only service account
     local._of.p_ro == null ? {} : {
       for k, v in local._of_p_projects : "${k}-ro" => {
+        billing_project = (
+          local._of.p_set_billing_project == true
+          ? module.factory.projects[k].project_id
+          : null
+        )
         filename        = "${local._of_ws_prefix}${k}-ro"
         prefix          = "${local._of_ws_prefix}${k}"
+        project_id      = module.factory.projects[k].project_id
         service_account = v.ro
         storage_bucket  = local._of.p_bucket
       } if v.ro != null
@@ -73,8 +84,14 @@ locals {
     # pattern providers, read-write service account
     local._of.p_rw == null ? {} : {
       for k, v in local._of_p_projects : "${k}-rw" => {
+        billing_project = (
+          local._of.p_set_billing_project == true
+          ? module.factory.projects[k].project_id
+          : null
+        )
         filename        = "${local._of_ws_prefix}${k}-rw"
         prefix          = "${local._of_ws_prefix}${k}"
+        project_id      = module.factory.projects[k].project_id
         service_account = v.rw
         storage_bucket  = local._of.p_bucket
       } if v.rw != null
@@ -102,6 +119,15 @@ locals {
       "assets/providers.tf.tpl"
     ))
   }
+  # list of project ids for dereferencing billing projects
+  of_project_ids = {
+    for k, v in merge(
+      var.project_ids,
+      var.host_project_ids,
+      local.context.project_ids,
+      module.factory.project_ids
+    ) : "$project_ids:${k}" => v
+  }
   # filter provider definitions based on bucket and service account existence
   of_providers = {
     for k, v in local._of_providers : k => v
@@ -109,12 +135,18 @@ locals {
   }
   of_providers_content = {
     for k, v in local.of_providers : k => templatestring(local.of_template, {
+      billing_project = (
+        v.billing_project == null
+        ? null
+        : lookup(local.of_project_ids, v.billing_project, v.billing_project)
+      )
       bucket = lookup(
         local.of_storage_buckets,
         v.storage_bucket,
         v.storage_bucket
       )
       prefix          = v.prefix
+      project_id      = v.project_id
       service_account = v.service_account
     })
   }

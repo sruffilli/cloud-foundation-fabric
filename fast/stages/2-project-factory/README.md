@@ -412,6 +412,9 @@ output_files:
       service_account: $iam_principals:service_accounts/prod-os-apt-0/automation/rw
       # the key is used as a backend prefix by default, use this to disable it
       # set_prefix: false
+      # optionally set billing_project and user_project_override = true on both
+      # google and google-beta providers (literal project ID or $project_ids:<key>)
+      # billing_project: $project_ids:prod-os-apt-0
 ```
 
 The above snippet will result in two identical files being generated:
@@ -421,7 +424,7 @@ The above snippet will result in two identical files being generated:
 
 Individual files make specific assumptions:
 
-- the service account and bucket can refer to any valid resource, either internally (via context) or externally (explicitly) defined
+- the service account, bucket, and optional `billing_project` can refer to any valid resource, either internally (via context) or externally (explicitly) defined
 - where a backend prefix is set as in the example above, the assumption is the service account has permissions to use it
 - no tfvars files are generated as the provider might be designed to work across different projects (this may change in a future release)
 
@@ -446,6 +449,8 @@ output_files:
     storage_bucket: $storage_buckets:iac-0/iac-shared-state
     # create managed folders in the bucket by default and set IAM on them
     # storage_folders_create: true
+    # emit billing_project and user_project_override = true using each project's ID (default: false)
+    # set_billing_project: true
 ```
 
 The above snippet will create zero, one, or two provider files depending on how many service accounts match for each individual project. One tfvars file will also be created for each project with at least one provider file.
@@ -484,6 +489,10 @@ Pattern-based files make specific assumptions:
 
 - service accounts can only refer to project-factory generated service accounts in each project definition
 - the backend prefix is always set, as the same bucket is used for all provider files
+
+Both `billing_project` and `project_id` (populated for pattern-defined providers, `null` for individual providers) are passed to `providers_template_path` so custom provider templates can reference them as well.
+
+When `output_files.providers.<key>.billing_project` or `output_files.providers_pattern.set_billing_project: true` is enabled, the built-in template emits `billing_project` and `user_project_override = true` on both the `google` and `google-beta` providers. Because `user_project_override` sends the `X-Goog-User-Project` header on API calls, every impersonated service account — both read-write and read-only — must hold `roles/serviceusage.serviceUsageConsumer` (`serviceusage.services.use`, which is not included in `roles/viewer`) on the quota project; otherwise API calls, including resource-based reads such as `data.google_project`, fail with `403 USER_PROJECT_DENIED`.
 
 ### Scaling with workspaces
 

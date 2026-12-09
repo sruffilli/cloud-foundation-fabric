@@ -25,7 +25,15 @@ terraform {
 }
 provider "google" {
   impersonate_service_account = "${service_account}"
+  %{~ if try(billing_project, null) != null ~}
+  billing_project             = "${billing_project}"
+  user_project_override       = true
+  %{~ endif ~}
 }
 provider "google-beta" {
   impersonate_service_account = "${service_account}"
+  %{~ if try(billing_project, null) != null ~}
+  billing_project             = "${billing_project}"
+  user_project_override       = true
+  %{~ endif ~}
 }
