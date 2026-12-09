@@ -31,9 +31,6 @@ locals {
     p_rw         = try(local._of_p.service_accounts_match.rw, null)
     p_set_prefix = coalesce(try(local._of_p.set_prefix, null), true)
     providers    = try(local.defaults.output_files.providers, {})
-    tfvars_template_path = try(
-      local.defaults.output_files.tfvars_template_path, null
-    )
   }
   _of_p_self_bucket = (
     local._of.p_bucket == null
@@ -139,11 +136,6 @@ locals {
       try(local.defaults.output_files.providers_template_path, null),
       "assets/providers.tf.tpl"
     ))
-    tfvars_template = (
-      local._of.tfvars_template_path == null
-      ? null
-      : pathexpand(local._of.tfvars_template_path)
-    )
   }
   # filter provider definitions based on bucket and service account existence
   of_providers = {
@@ -178,42 +170,11 @@ locals {
   }
   # providers template
   of_template = file(local.of_paths.template)
-  # tfvars template and content
-  of_tfvars_content = {
-    for k in local.of_tfvars_projects : k => (
-      local.of_tfvars_template == null
-      ? jsonencode(module.factory.projects[k])
-      : templatestring(local.of_tfvars_template, {
-        host_project_ids = var.host_project_ids
-        kms_keys         = merge(var.kms_keys, local.context.kms_keys)
-        locations        = local.context.locations
-        organization     = var.organization
-        prefix           = var.prefix
-        project          = module.factory.projects[k]
-        project_key      = k
-        service_accounts = var.service_accounts
-        storage_buckets = merge(
-          var.storage_buckets, module.factory.storage_buckets
-        )
-        subnet_self_links = var.subnet_self_links
-        vpc_self_links    = var.vpc_self_links
-      })
-    )
-  }
-  of_tfvars_extension = coalesce(
-    try(local.defaults.output_files.tfvars_extension, null),
-    ".auto.tfvars.json"
-  )
   # tfvars files are generated for each project that has a providers file
   of_tfvars_projects = distinct([
     for k, v in local._of_p_projects : k
     if v.bucket != null && (v.ro != null || v.rw != null)
   ])
-  of_tfvars_template = (
-    local.of_paths.tfvars_template == null
-    ? null
-    : file(local.of_paths.tfvars_template)
-  )
 }
 
 resource "local_file" "providers" {
@@ -231,9 +192,9 @@ resource "local_file" "tfvars" {
   )
   file_permission = "0644"
   filename = (
-    "${local.of_paths.local}/tfvars/${local._of_ws_prefix}${each.value}${local.of_tfvars_extension}"
+    "${local.of_paths.local}/tfvars/${local._of_ws_prefix}${each.value}.auto.tfvars.json"
   )
-  content = local.of_tfvars_content[each.value]
+  content = jsonencode(module.factory.projects[each.value])
 }
 
 resource "google_storage_bucket_object" "providers" {
@@ -249,7 +210,7 @@ resource "google_storage_bucket_object" "tfvars" {
     local.of_storage_bucket == null ? [] : local.of_tfvars_projects
   )
   bucket         = local.of_storage_bucket
-  name           = "tfvars/${local._of_ws_prefix}${each.value}${local.of_tfvars_extension}"
-  content        = local.of_tfvars_content[each.value]
-  source_md5hash = md5(local.of_tfvars_content[each.value])
+  name           = "tfvars/${local._of_ws_prefix}${each.value}.auto.tfvars.json"
+  content        = jsonencode(module.factory.projects[each.value])
+  source_md5hash = md5(jsonencode(module.factory.projects[each.value]))
 }

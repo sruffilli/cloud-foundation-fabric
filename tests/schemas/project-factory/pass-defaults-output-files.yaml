@@ -15,8 +15,6 @@
 # tftest schema=fast/stages/2-project-factory/schemas/defaults.schema.json
 output_files:
   storage_bucket: $storage_buckets:iac-0/iac-outputs
-  tfvars_template_path: datasets/classic/tfvars.tpl
-  tfvars_extension: .auto.tfvars
   providers_pattern:
     storage_bucket: $storage_buckets:_self_/tfstate
     set_prefix: false

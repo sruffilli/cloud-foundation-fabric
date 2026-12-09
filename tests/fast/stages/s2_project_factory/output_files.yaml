@@ -78,29 +78,6 @@ values:
   google_storage_bucket_object.tfvars["app-0"]:
     bucket: test-iac-0-outputs
     cache_control: null
-    content: 'project_key       = "app-0"
-
-      project_id        = "test-app-0"
-
-      prefix            = "test"
-
-      org_domain        = "fast.example.com"
-
-      host_project_id   = "test-net-prod-0"
-
-      vpc_self_link     = "https://www.googleapis.com/compute/v1/projects/test-net-prod-0/global/networks/prod-spoke-0"
-
-      subnet_self_links = {"prod-spoke-0":{"europe-west1/ew1-default":"https://www.googleapis.com/compute/v1/projects/test-net-prod-0/regions/europe-west1/subnetworks/ew1-default"}}
-
-      location          = "europe-west1"
-
-      kms_key           = "projects/test-sec-0/locations/europe-west1/keyRings/default/cryptoKeys/default"
-
-      outputs_bucket    = "test-iac-0-outputs"
-
-      pf_sa             = "test-prod-iac-pf-rw@test-iac-0.iam.gserviceaccount.com"
-
-      '
     content_disposition: null
     content_encoding: null
     content_language: null
@@ -111,7 +88,7 @@ values:
     event_based_hold: null
     force_empty_content_type: null
     metadata: null
-    name: tfvars/app-0.auto.tfvars
+    name: tfvars/app-0.auto.tfvars.json
     retention: []
     source: null
     temporary_hold: null
@@ -119,29 +96,6 @@ values:
   google_storage_bucket_object.tfvars["app-2"]:
     bucket: test-iac-0-outputs
     cache_control: null
-    content: 'project_key       = "app-2"
-
-      project_id        = "test-app-2"
-
-      prefix            = "test"
-
-      org_domain        = "fast.example.com"
-
-      host_project_id   = "test-net-prod-0"
-
-      vpc_self_link     = "https://www.googleapis.com/compute/v1/projects/test-net-prod-0/global/networks/prod-spoke-0"
-
-      subnet_self_links = {"prod-spoke-0":{"europe-west1/ew1-default":"https://www.googleapis.com/compute/v1/projects/test-net-prod-0/regions/europe-west1/subnetworks/ew1-default"}}
-
-      location          = "europe-west1"
-
-      kms_key           = "projects/test-sec-0/locations/europe-west1/keyRings/default/cryptoKeys/default"
-
-      outputs_bucket    = "test-iac-0-outputs"
-
-      pf_sa             = "test-prod-iac-pf-rw@test-iac-0.iam.gserviceaccount.com"
-
-      '
     content_disposition: null
     content_encoding: null
     content_language: null
@@ -152,7 +106,7 @@ values:
     event_based_hold: null
     force_empty_content_type: null
     metadata: null
-    name: tfvars/app-2.auto.tfvars
+    name: tfvars/app-2.auto.tfvars.json
     retention: []
     source: null
     temporary_hold: null

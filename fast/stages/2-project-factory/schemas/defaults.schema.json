@@ -826,14 +826,6 @@
         "storage_bucket": {
           "type": "string"
         },
-        "tfvars_extension": {
-          "type": "string",
-          "default": ".auto.tfvars.json",
-          "pattern": "^\\.[a-zA-Z0-9._-]+$"
-        },
-        "tfvars_template_path": {
-          "type": "string"
-        },
         "providers_pattern": {
           "type": "object",
           "additionalProperties": false,
@@ -860,7 +852,8 @@
               "default": true
             },
             "storage_bucket": {
-              "type": "string"
+              "type": "string",
+              "description": "Storage bucket for the provider backend. Supports $storage_buckets:_self_/<bucket-key> to resolve a per-project state bucket."
             },
             "storage_folders_create": {
               "type": "boolean",

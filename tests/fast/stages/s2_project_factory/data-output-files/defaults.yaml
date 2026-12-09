@@ -19,14 +19,8 @@ projects:
     locations:
       storage: europe-west1
 
-context:
-  locations:
-    default: europe-west1
-
 output_files:
   storage_bucket: $storage_buckets:iac-0/iac-outputs
-  tfvars_template_path: data-output-files/tfvars.tpl
-  tfvars_extension: .auto.tfvars
   providers_pattern:
     storage_bucket: $storage_buckets:_self_/tfstate
     set_prefix: false

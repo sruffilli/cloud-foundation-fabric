@@ -20,7 +20,6 @@
   - [Generated provider and Terraform variables for projects](#generated-provider-and-terraform-variables-for-projects)
     - [Individual output files](#individual-output-files)
     - [Pattern-defined output files](#pattern-defined-output-files)
-    - [Custom tfvars templates](#custom-tfvars-templates)
   - [Scaling with workspaces](#scaling-with-workspaces)
 - [Files](#files)
 - [Variables](#variables)
@@ -495,44 +494,6 @@ Pattern-based files make specific assumptions:
 
 - service accounts can only refer to project-factory generated service accounts in each project definition
 - the backend prefix is set by default (`set_prefix: true`), and can be disabled with `set_prefix: false` when using per-project state buckets
-
-#### Custom tfvars templates
-
-By default, each generated tfvars file is written as `<project-key>.auto.tfvars.json` containing the JSON-encoded project output from `module.factory.projects[<project-key>]`. To render custom per-project tfvars files instead, set `output_files.tfvars_template_path` (resolved relative to the stage root via `pathexpand`) and optionally `output_files.tfvars_extension` (defaults to `.auto.tfvars.json`, must match `^\.[a-zA-Z0-9._-]+$`).
-
-```yaml
-output_files:
-  storage_bucket: $storage_buckets:iac-0/iac-shared-outputs
-  tfvars_template_path: datasets/classic/tfvars.tpl
-  tfvars_extension: .auto.tfvars
-```
-
-For example, a `datasets/classic/tfvars.tpl` template can map project attributes and stage-level networking and location context directly into a downstream root module's variable schema:
-
-```hcl
-# datasets/classic/tfvars.tpl
-project_id        = "${project.project_id}"
-project_key       = "${project_key}"
-region            = "${locations["default"]}"
-vpc_self_links    = ${jsonencode(vpc_self_links)}
-subnet_self_links = ${jsonencode(subnet_self_links)}
-```
-
-The template is rendered via `templatestring()` once per project with the following variables:
-
-| Variable | Description |
-|---|---|
-| `project` | Project output object (`module.factory.projects[project_key]`). |
-| `project_key` | Factory key of the project. |
-| `prefix` | Stage `var.prefix`. |
-| `organization` | Stage `var.organization`. |
-| `host_project_ids` | Stage `var.host_project_ids`. |
-| `vpc_self_links` | Stage `var.vpc_self_links`. |
-| `subnet_self_links` | Stage `var.subnet_self_links` (`map(map(string))`). |
-| `locations` | Merged stage and defaults `context.locations`. |
-| `kms_keys` | Merged `var.kms_keys` and `context.kms_keys`. |
-| `storage_buckets` | Merged `var.storage_buckets` and `module.factory.storage_buckets`. |
-| `service_accounts` | Stage `var.service_accounts`. |
 
 ### Scaling with workspaces
 

@@ -244,9 +244,6 @@
   - **providers_template_path**: *string*
     <br>*default: assets/providers.tf.tpl*
   - **storage_bucket**: *string*
-  - **tfvars_extension**: *string*
-    <br>*default: .auto.tfvars.json*, *pattern: ^\.[a-zA-Z0-9._-]+$*
-  - **tfvars_template_path**: *string*
   - **providers_pattern**: *object*
     <br>*additional properties: false*
     - ⁺**service_accounts_match**: *object*
