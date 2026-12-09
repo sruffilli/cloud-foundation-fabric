@@ -847,6 +847,10 @@
                 }
               }
             },
+            "set_billing_project": {
+              "type": "boolean",
+              "default": false
+            },
             "storage_bucket": {
               "type": "string"
             },
@@ -868,6 +872,9 @@
                 "storage_bucket"
               ],
               "properties": {
+                "billing_project": {
+                  "type": "string"
+                },
                 "service_account": {
                   "type": "string"
                 },
