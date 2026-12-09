@@ -275,6 +275,7 @@
       <br>*additional properties: false*
       - **ro**: *string*
       - **rw**: *string*
+    - **set_billing_project**: *boolean*
     - **set_prefix**: *boolean*
     - ⁺**storage_bucket**: *string*
     - **storage_folders_create**: *boolean*
@@ -282,6 +283,7 @@
     <br>*additional properties: false*
     - **`^[a-z0-9][a-z0-9_-]+$`**: *object*
       <br>*additional properties: false*
+      - **billing_project**: *string*
       - ⁺**service_account**: *string*
       - **set_prefix**: *boolean*
       - ⁺**storage_bucket**: *string*
