@@ -1,6 +1,6 @@
 # Minimal single Shared VPC
 
-This dataset provisions a single Shared VPC in one host project directly under the `Networking` folder. It is designed as a starting point for greenfield deployments (such as [genai-factory](https://github.com/GoogleCloudPlatform/genai-factory)) that do not yet need the three-project hub-and-spoke layout in [`hub-and-spokes-peerings`](../hub-and-spokes-peerings/).
+This dataset provisions a single Shared VPC in one host project directly under the `Networking` folder. It is designed as a starting point for greenfield deployments (such as [genai-factory](https://github.com/GoogleCloudPlatform/genai-factory)) that do not yet need the complexity of a multi-VPC deployment. It is explicitly structured to be extended in the future as requirements grow, for example with extra subnets, regions, hybrid connectivity or additional VPCs.
 
 ## What this dataset creates
 
@@ -24,27 +24,11 @@ The dataset ships ready-to-uncomment templates for common greenfield extensions 
 - IAP SSH (`35.235.240.0/20`) and Google Cloud health check ingress rules in [`vpcs/main/firewall-rules/default-ingress.yaml`](./vpcs/main/firewall-rules/default-ingress.yaml)
 - VPC Service Controls cooperative configuration in [`defaults.yaml`](./defaults.yaml)
 
-## Design notes
-
-### Direct placement under `Networking`
-
-Placing `net-0` directly under `$folder_ids:networking` keeps the dataset compatible with all `0-org-setup` datasets, including layouts without `networking/dev` and `networking/prod` subfolders.
-
-### Omitted legacy APIs and Private Services Access
-
-`servicenetworking.googleapis.com` and `vpcaccess.googleapis.com` are omitted because managed database and model access in `genai-factory` uses Private Service Connect published services and serverless workloads use Direct VPC egress.
-
-### Private zones for regional Google APIs
+## Private zones for regional Google APIs
 
 Cloud DNS evaluates response policies before private zones, and Cloud DNS peering does not export response policies. Keeping a `*.rep.googleapis.com.` bypass rule in `googleapis` and placing exact `A` records in private zones under `dns/zones/net-0/` lets both VPC workloads and DNS-peered Vertex AI or Agent Gateway tenants resolve the regional endpoint.
 
 Using one Shared VPC also avoids non-transitive DNS peering between a hub and a spoke.
-
-### Resources owned by adjacent stages
-
-- Secure Web Proxy (`modules/net-swp`) lives in [`fast/addons/2-networking-swp`](../../../../addons/2-networking-swp/)
-- workload-level PSC interface network attachments, published-service PSC endpoints, load balancers and Service Directory namespaces are created in downstream application stages inside their service projects
-- Shared VPC host-project IAM bindings for service projects are managed in `2-project-factory`
 
 ## Usage
 
