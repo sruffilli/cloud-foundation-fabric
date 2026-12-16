@@ -693,7 +693,7 @@ Internally created resources are mapped to context namespaces, and use specific 
 | [factory-nva.tf](./factory-nva.tf) | NVA factory | <code>compute-vm</code> · <code>net-lb-int</code> | <code>google_compute_health_check</code> · <code>google_compute_instance_group</code> · <code>google_network_connectivity_spoke</code> · <code>terraform_data</code> |
 | [factory-peering.tf](./factory-peering.tf) | VPC Peering factory. |  | <code>google_compute_network_peering</code> |
 | [factory-projects.tf](./factory-projects.tf) | Projects factory. | <code>project-factory</code> |  |
-| [factory-psc.tf](./factory-psc.tf) | PSC endpoints factory. | <code>net-psc-endpoint</code> |  |
+| [factory-psc.tf](./factory-psc.tf) | PSC endpoints factory. | <code>net-psc-endpoint</code> | <code>google_compute_address</code> · <code>google_compute_global_address</code> |
 | [factory-routers.tf](./factory-routers.tf) | Routers factory. |  | <code>google_compute_router</code> · <code>google_compute_router_interface</code> · <code>google_compute_router_peer</code> · <code>google_compute_router_route_policy</code> · <code>terraform_data</code> |
 | [factory-security-policies.tf](./factory-security-policies.tf) | Security policies factory. | <code>net-cloud-armor</code> |  |
 | [factory-vlan-attachments.tf](./factory-vlan-attachments.tf) | VLAN attachments factory. | <code>net-vlan-attachment</code> | <code>google_compute_interconnect_attachment_group</code> |

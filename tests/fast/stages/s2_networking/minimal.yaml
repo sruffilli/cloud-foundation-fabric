@@ -56,7 +56,7 @@ values:
     name: aiplatform.eu.rep.googleapis.com.
     project: test00-prod-net-0
     type: A
-  module.vpc-psc-endpoints["main"].google_compute_address.regional_apis["aiplatform-eu"]:
+  google_compute_address.psc_regional_apis["main/aiplatform-eu"]:
     address_type: INTERNAL
     name: aiplatform-eu
     project: test00-prod-net-0

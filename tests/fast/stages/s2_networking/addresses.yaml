@@ -43,6 +43,19 @@ values:
     location: europe-west1
     name: aiplatform-eu
     target_google_api: aiplatform.eu.rep.googleapis.com
+  google_compute_global_address.psc_global_apis["core/pscallapis"]:
+    address: 10.0.0.33
+    address_type: INTERNAL
+    name: pscallapis
+    purpose: PRIVATE_SERVICE_CONNECT
+  google_compute_address.psc_published_services["core/psc-reg-fr"]:
+    address_type: INTERNAL
+    name: psc-reg-fr
+    region: europe-west1
+  google_compute_address.psc_regional_apis["core/aiplatform-eu"]:
+    address_type: INTERNAL
+    name: aiplatform-eu
+    region: europe-west1
 
 counts:
   google_compute_address: 4

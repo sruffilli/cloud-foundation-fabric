@@ -384,7 +384,6 @@ module "nva-instance" {
   shielded_config      = each.value.shielded_config
   confidential_compute = each.value.confidential_compute
   context = {
-    addresses   = local.ctx_psc_and_vpc_addresses
     kms_keys    = local.ctx.kms_keys
     locations   = local.ctx.locations
     networks    = local.ctx_vpcs.self_links
