@@ -16,11 +16,11 @@
 
 name: main-default
 region: $locations:primary
-# Sized at /22 so multiple Cloud Run Direct VPC egress services can share the
-# subnet alongside PSC endpoints and network attachments (Direct VPC egress
-# requires /26 minimum, allocates 2 IPs per active instance and holds released
-# IPs for 20 minutes).
-ip_cidr_range: 10.0.0.0/22
+# Widen this subnet if multiple Cloud Run Direct VPC egress services share it
+# alongside PSC endpoints and network attachments (Direct VPC egress requires
+# /26 minimum, allocates 2 IPs per active instance and holds released IPs for
+# 20 minutes).
+ip_cidr_range: 10.0.0.0/24
 description: Primary-region workload, PSC endpoint and attachment subnet
 # flow_logs_config:
 #   aggregation_interval: "INTERVAL_5_SEC"

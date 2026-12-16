@@ -37,17 +37,17 @@ routes:
 #   hybrid-connectivity-router:
 #     region: $locations:primary
 #     asn: 64514
-#     # Uncomment to advertise Cloud DNS and Google API ranges to on-premises.
-#     # custom_advertise:
-#     #   all_subnets: true
-#     #   ip_ranges:
-#     #     # Cloud DNS forwarding query source range
-#     #     "35.199.192.0/19": "cloud-dns-resolver"
-#     #     # Private Google Access routes
-#     #     "199.36.153.8/30": "private-googleapis-com"
-#     #     "199.36.153.4/30": "restricted-googleapis-com"
-#     #     # Uncomment if pscallapis is enabled in psc-endpoints.yaml
-#     #     "10.0.250.1/32": "psc-all-apis"
+#     # Custom route advertisements for Cloud DNS and Google APIs (optional):
+#     custom_advertise:
+#       all_subnets: true
+#       ip_ranges:
+#         # Cloud DNS forwarding query source range
+#         "35.199.192.0/19": "cloud-dns-resolver"
+#         # Private Google Access routes
+#         "199.36.153.8/30": "private-googleapis-com"
+#         "199.36.153.4/30": "restricted-googleapis-com"
+#         # Include when pscallapis is enabled in psc-endpoints.yaml
+#         "10.0.250.1/32": "psc-all-apis"
 # Uncomment dns_policy to enable Cloud DNS logging and inbound forwarding
 # (for on-premises resolvers querying private zones in this VPC):
 # dns_policy:

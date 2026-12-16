@@ -28,7 +28,7 @@
 #     external:
 #       redundancy_type: SINGLE_IP_INTERNALLY_REDUNDANT
 #       interfaces:
-#         - 203.0.113.1
+#         - 192.0.2.1  # RFC 5737 TEST-NET-1 example IP
 # router_config:
 #   create: false
 #   name: $routers:main/hybrid-connectivity-router

@@ -6,7 +6,7 @@ This dataset provisions a single Shared VPC in one host project directly under t
 
 - one Shared VPC host project: `net-0` (`prod-net-0`) under `$folder_ids:networking` with `compute.googleapis.com`, `dns.googleapis.com`, `logging.googleapis.com`, `monitoring.googleapis.com`, `networkconnectivity.googleapis.com`, `networksecurity.googleapis.com` and `networkservices.googleapis.com` enabled
 - one VPC network: `main` (`main-0`) with Private Google Access routes (`199.36.153.8/30` and `199.36.153.4/30`) and a `0.0.0.0/0` route to `default-internet-gateway`
-- one primary subnet: `main-default` (`10.0.0.0/22` in `europe-west1`) sized for workloads using Cloud Run Direct VPC egress alongside Private Service Connect endpoints and network attachments
+- one primary subnet: `main-default` (`10.0.0.0/24` in `europe-west1`) for workloads, Private Service Connect endpoints and network attachments (widen if multiple Cloud Run Direct VPC egress services share it)
 - one regional managed proxy-only subnet: `main-proxy` (`10.20.0.0/24` in `europe-west1`) for internal application and proxy load balancers and Secure Web Proxy
 - one baseline VPC firewall rule: `ingress-default-main-deny` at priority `65535` to log unmatched ingress
 - one Cloud DNS response policy: `googleapis`, bound to `main-0`, mapping `accounts.google.com.` to `private.googleapis.com.` and bypassing `*.rep.googleapis.com.` so exact private zones answer regional API lookups

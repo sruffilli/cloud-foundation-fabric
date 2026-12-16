@@ -96,4 +96,4 @@ outputs:
     net-0: test00-prod-net-0
   subnet_ips:
     main:
-      europe-west1/main-default: 10.0.0.0/22
+      europe-west1/main-default: 10.0.0.0/24
