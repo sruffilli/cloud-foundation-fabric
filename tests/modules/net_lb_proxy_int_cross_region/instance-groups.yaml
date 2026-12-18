@@ -21,7 +21,6 @@ values:
       custom_metrics: []
       description: Terraform managed.
       preference: ''
-      traffic_duration: ''
     circuit_breakers: []
     compression_mode: null
     connection_draining_timeout_sec: 300
@@ -31,7 +30,6 @@ values:
     custom_response_headers: null
     deletion_policy: DELETE
     description: Terraform managed.
-    dynamic_forwarding: []
     edge_security_policy: null
     enable_cdn: null
     external_managed_migration_state: null
@@ -42,7 +40,6 @@ values:
     locality_lb_policy: null
     max_stream_duration: []
     name: proxy-cr-ig-test
-    network_pass_through_lb_traffic_policy: []
     outlier_detection: []
     params: []
     project: my-project
@@ -55,7 +52,6 @@ values:
     timeouts: null
     tls_settings: []
   google_compute_global_forwarding_rule.default["europe-west1"]:
-    allow_psc_global_access: null
     deletion_policy: DELETE
     description: Terraform managed.
     external_managed_backend_bucket_migration_state: null
@@ -74,7 +70,6 @@ values:
     subnetwork: subnet-ew1
     timeouts: null
   google_compute_global_forwarding_rule.default["europe-west4"]:
-    allow_psc_global_access: null
     deletion_policy: DELETE
     description: Terraform managed.
     external_managed_backend_bucket_migration_state: null

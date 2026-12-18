@@ -52,7 +52,6 @@ values:
       node_selector: []
       revision: null
       service_account: example-hello@project-id.iam.gserviceaccount.com
-      service_mesh: []
       session_affinity: null
       volumes: []
       vpc_access: []

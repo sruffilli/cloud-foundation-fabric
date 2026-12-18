@@ -63,7 +63,6 @@ resource "google_compute_global_address" "global_apis" {
 }
 
 resource "google_compute_global_forwarding_rule" "global_apis" {
-  provider    = google-beta
   for_each    = var.global_apis
   project     = local.project_id
   name        = "${local.global_prefix}${coalesce(each.value.name, each.key)}"

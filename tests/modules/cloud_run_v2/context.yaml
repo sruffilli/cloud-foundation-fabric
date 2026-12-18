@@ -47,7 +47,6 @@ values:
       node_selector: []
       revision: null
       service_account: test-run-context@foo-test-0.iam.gserviceaccount.com
-      service_mesh: []
       session_affinity: null
       volumes: []
     terraform_labels:

@@ -52,7 +52,6 @@ values:
       max_rate_per_endpoint: null
       max_rate_per_instance: null
       max_utilization: null
-      traffic_duration: ''
     circuit_breakers: []
     connection_draining_timeout_sec: 300
     connection_tracking_policy: []
@@ -60,7 +59,6 @@ values:
     custom_metrics: []
     deletion_policy: DELETE
     description: Terraform managed.
-    dynamic_forwarding: []
     enable_cdn: null
     failover_policy: []
     ha_policy: []
@@ -78,7 +76,6 @@ values:
     security_policy: null
     session_affinity: NONE
     strong_session_affinity_cookie: []
-    subsetting: []
     timeouts: null
     tls_settings: []
   module.ilb-tcp-proxy.google_compute_region_health_check.default[0]:

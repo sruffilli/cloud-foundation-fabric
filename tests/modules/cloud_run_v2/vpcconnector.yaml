@@ -42,7 +42,6 @@ values:
       node_selector: []
       revision: null
       service_account: test-run-vpc@test-project.iam.gserviceaccount.com
-      service_mesh: []
       session_affinity: null
       volumes: []
       vpc_access:

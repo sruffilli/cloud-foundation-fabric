@@ -241,7 +241,6 @@ values:
     timeouts: null
     tls_settings: []
   module.glb-0.google_compute_global_forwarding_rule.default[""]:
-    allow_psc_global_access: null
     deletion_policy: DELETE
     description: Terraform managed.
     external_managed_backend_bucket_migration_state: null

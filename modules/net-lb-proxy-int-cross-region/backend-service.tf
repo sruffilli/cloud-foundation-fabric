@@ -31,7 +31,6 @@ locals {
 }
 
 resource "google_compute_backend_service" "default" {
-  provider                        = google-beta
   project                         = local.project_id
   name                            = coalesce(var.backend_service_config.name, var.name)
   description                     = var.backend_service_config.description

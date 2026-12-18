@@ -14,7 +14,6 @@
 
 values:
   google_compute_global_forwarding_rule.forwarding_rules["europe-west1"]:
-    allow_psc_global_access: null
     deletion_policy: DELETE
     description: Terraform managed.
     external_managed_backend_bucket_migration_state: null
@@ -34,7 +33,6 @@ values:
     subnetwork: resolved-subnet-ew1
     timeouts: null
   google_compute_global_forwarding_rule.forwarding_rules["europe-west4"]:
-    allow_psc_global_access: null
     deletion_policy: DELETE
     description: Terraform managed.
     external_managed_backend_bucket_migration_state: null

@@ -107,7 +107,6 @@ values:
     security_settings: []
     timeouts: null
   module.glb-0.google_compute_global_forwarding_rule.default[""]:
-    allow_psc_global_access: null
     description: Terraform managed.
     ip_protocol: TCP
     ip_version: IPV4

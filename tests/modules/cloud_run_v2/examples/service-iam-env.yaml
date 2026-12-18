@@ -58,7 +58,6 @@ values:
         name: hello
         readiness_probe: []
         sandbox_launcher: null
-        source_code: []
         volume_mounts: []
         working_dir: null
       encryption_key: null
@@ -70,7 +69,6 @@ values:
       revision: null
       sandboxes: []
       service_account: example-hello@project-id.iam.gserviceaccount.com
-      service_mesh: []
       session_affinity: null
       volumes: []
       vpc_access: []

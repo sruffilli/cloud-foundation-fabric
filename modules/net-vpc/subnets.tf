@@ -169,7 +169,6 @@ locals {
 }
 
 resource "google_compute_subnetwork" "subnetwork" {
-  provider = google-beta
   for_each = local.subnets
   project  = local.project_id
   network  = local.network.name

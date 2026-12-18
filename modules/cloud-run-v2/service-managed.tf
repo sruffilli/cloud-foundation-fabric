@@ -16,7 +16,6 @@
 
 resource "google_cloud_run_v2_service" "service" {
   count                = var.type == "SERVICE" && var.managed_revision ? 1 : 0
-  provider             = google-beta
   project              = local.project_id
   location             = local.location
   name                 = var.name

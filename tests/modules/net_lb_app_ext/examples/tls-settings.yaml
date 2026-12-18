@@ -224,7 +224,6 @@ values:
       sni: backend.example.com
       subject_alt_names: []
   module.glb-0.google_compute_global_forwarding_rule.default[""]:
-    allow_psc_global_access: null
     description: Terraform managed.
     external_managed_backend_bucket_migration_state: null
     external_managed_backend_bucket_migration_testing_percentage: null

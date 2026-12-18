@@ -63,7 +63,6 @@ moved {
 }
 
 resource "google_compute_global_forwarding_rule" "default" {
-  provider    = google-beta
   for_each    = var.forwarding_rules_config
   project     = local.project_id
   name        = coalesce(each.value.name, local.fwd_rule_names[each.key])

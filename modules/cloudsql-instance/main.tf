@@ -87,7 +87,6 @@ locals {
 }
 
 resource "google_sql_database_instance" "primary" {
-  provider            = google-beta
   project             = local.project_id
   name                = "${local.prefix}${var.name}"
   region              = local.region
@@ -296,7 +295,6 @@ resource "google_sql_database_instance" "primary" {
 }
 
 resource "google_sql_database_instance" "replicas" {
-  provider         = google-beta
   for_each         = local.has_replicas ? var.replicas : {}
   project          = local.project_id
   name             = "${local.prefix}${each.key}"
@@ -449,7 +447,6 @@ resource "google_sql_ssl_cert" "client_certificates" {
     ? toset(var.ssl.client_certificates)
     : toset([])
   )
-  provider    = google-beta
   project     = local.project_id
   instance    = google_sql_database_instance.primary.name
   common_name = each.key
