@@ -28,17 +28,13 @@ values:
     project: project-id
     region: europe-west8
     spec:
-    - agent_card: null
-      agent_framework: google-adk
+    - agent_framework: google-adk
       build_spec: []
       class_methods: null
       container_spec: []
       deployment_spec:
       - agent_gateway_config: []
-        agent_server_mode: null
-        dedicated_ingress_endpoint_enabled: null
         env: []
-        keep_alive_probe: []
         psc_interface_config:
         - dns_peering_configs:
           - domain: googleapis.com.
@@ -46,7 +42,6 @@ values:
             target_project: project-id
           network_attachment: projects/project-id/regions/europe-west8/networkAttachments/my-nat
         secret_env: []
-      example_store: null
       identity_type: AGENT_IDENTITY
       package_spec: []
       service_account: null

@@ -28,8 +28,7 @@ values:
     project: test-project-1
     region: europe-west1
     spec:
-    - agent_card: null
-      agent_framework: google-adk
+    - agent_framework: google-adk
       build_spec: []
       class_methods: null
       container_spec: []
@@ -39,10 +38,7 @@ values:
           - agent_gateway: projects/test-project-1/locations/europe-west1/agentGateways/egress-gw
           client_to_agent_config:
           - agent_gateway: projects/test-project-1/locations/europe-west1/agentGateways/ingress-gw
-        agent_server_mode: null
-        dedicated_ingress_endpoint_enabled: null
         env: []
-        keep_alive_probe: []
         psc_interface_config:
         - dns_peering_configs:
           - domain: example.com
@@ -53,7 +49,6 @@ values:
             target_project: company-dns-project
           network_attachment: projects/test-project-1/regions/europe-west1/networkAttachments/core-service
         secret_env: []
-      example_store: null
       identity_type: AGENT_IDENTITY
       package_spec: []
       service_account: my-sa@$test-project-1.iam.gserviceaccount.com

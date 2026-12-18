@@ -15,7 +15,6 @@
  */
 
 resource "google_vertex_ai_reasoning_engine" "unmanaged" {
-  provider        = google-beta
   count           = var.managed ? 0 : 1
   display_name    = var.name
   project         = local.project_id
