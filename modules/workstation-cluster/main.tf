@@ -35,7 +35,6 @@ locals {
 }
 
 resource "google_workstations_workstation_cluster" "cluster" {
-  provider               = google-beta
   workstation_cluster_id = var.id
   project = lookup(
     local.ctx.project_ids, var.project_id, var.project_id
@@ -76,7 +75,6 @@ resource "google_workstations_workstation_cluster" "cluster" {
 
 resource "google_workstations_workstation_config" "configs" {
   for_each                = local.workstation_configs
-  provider                = google-beta
   project                 = google_workstations_workstation_cluster.cluster.project
   location                = google_workstations_workstation_cluster.cluster.location
   workstation_cluster_id  = google_workstations_workstation_cluster.cluster.workstation_cluster_id
@@ -214,7 +212,6 @@ resource "google_workstations_workstation_config" "configs" {
 }
 
 resource "google_workstations_workstation" "workstations" {
-  provider               = google-beta
   for_each               = local.workstations
   project                = google_workstations_workstation_cluster.cluster.project
   workstation_id         = each.value.workstation_id

@@ -77,7 +77,6 @@ locals {
 }
 
 resource "google_workstations_workstation_config_iam_binding" "authoritative" {
-  provider               = google-beta
   for_each               = local.workstation_config_iam
   project                = local.gwcc[each.value.workstation_config_id].project
   location               = local.gwcc[each.value.workstation_config_id].location
@@ -90,7 +89,6 @@ resource "google_workstations_workstation_config_iam_binding" "authoritative" {
 }
 
 resource "google_workstations_workstation_config_iam_binding" "bindings" {
-  provider               = google-beta
   for_each               = local.workstation_config_iam_bindings
   project                = local.gwcc[each.value.workstation_config_id].project
   location               = local.gwcc[each.value.workstation_config_id].location
@@ -113,7 +111,6 @@ resource "google_workstations_workstation_config_iam_binding" "bindings" {
 }
 
 resource "google_workstations_workstation_config_iam_member" "bindings" {
-  provider               = google-beta
   for_each               = local.workstation_config_iam_bindings_additive
   project                = local.gwcc[each.value.workstation_config_id].project
   location               = local.gwcc[each.value.workstation_config_id].location
@@ -136,7 +133,6 @@ resource "google_workstations_workstation_config_iam_member" "bindings" {
 }
 
 resource "google_workstations_workstation_iam_binding" "authoritative" {
-  provider               = google-beta
   for_each               = local.workstation_iam
   project                = local.gwcw["${each.value.workstation_config_id}-${each.value.workstation_id}"].project
   location               = local.gwcw["${each.value.workstation_config_id}-${each.value.workstation_id}"].location
@@ -150,7 +146,6 @@ resource "google_workstations_workstation_iam_binding" "authoritative" {
 }
 
 resource "google_workstations_workstation_iam_binding" "bindings" {
-  provider               = google-beta
   for_each               = local.workstation_iam_bindings
   project                = local.gwcw["${each.value.workstation_config_id}-${each.value.workstation_id}"].project
   location               = local.gwcw["${each.value.workstation_config_id}-${each.value.workstation_id}"].location
@@ -174,7 +169,6 @@ resource "google_workstations_workstation_iam_binding" "bindings" {
 }
 
 resource "google_workstations_workstation_iam_member" "bindings" {
-  provider               = google-beta
   for_each               = local.workstation_iam_bindings_additive
   project                = local.gwcw["${each.value.workstation_config_id}-${each.value.workstation_id}"].project
   location               = local.gwcw["${each.value.workstation_config_id}-${each.value.workstation_id}"].location
