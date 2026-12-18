@@ -28,8 +28,7 @@ values:
     project: project-id
     region: europe-west8
     spec:
-    - agent_card: null
-      agent_framework: google-adk
+    - agent_framework: google-adk
       build_spec: []
       class_methods: null
       container_spec: []
@@ -39,13 +38,9 @@ values:
           - agent_gateway: projects/project-id/locations/europe-west8/agentGateways/my-egress-gw
           client_to_agent_config:
           - agent_gateway: projects/project-id/locations/europe-west8/agentGateways/my-ingress-gw
-        agent_server_mode: null
-        dedicated_ingress_endpoint_enabled: null
         env: []
-        keep_alive_probe: []
         psc_interface_config: []
         secret_env: []
-      example_store: null
       identity_type: AGENT_IDENTITY
       package_spec: []
       service_account: null

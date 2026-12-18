@@ -19,8 +19,7 @@ values:
     role: roles/aiplatform.user
   module.agent_runtime.google_vertex_ai_reasoning_engine.managed[0]:
     context_spec:
-    - example_store_config: []
-      memory_bank_config:
+    - memory_bank_config:
       - customization_configs: []
         disable_memory_revisions: false
         generation_config:
@@ -43,12 +42,10 @@ values:
     project: project-id
     region: europe-west8
     spec:
-    - agent_card: null
-      agent_framework: google-adk
+    - agent_framework: google-adk
       build_spec: []
       class_methods: null
       container_spec: []
-      example_store: null
       identity_type: AGENT_IDENTITY
       package_spec: []
       service_account: null
