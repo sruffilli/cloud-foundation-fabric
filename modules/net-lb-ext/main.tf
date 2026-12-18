@@ -75,7 +75,6 @@ resource "google_compute_forwarding_rule" "default" {
 }
 
 resource "google_compute_region_backend_service" "default" {
-  provider                        = google-beta
   project                         = local.project_id
   region                          = local.region
   name                            = coalesce(var.backend_service_config.name, var.name)

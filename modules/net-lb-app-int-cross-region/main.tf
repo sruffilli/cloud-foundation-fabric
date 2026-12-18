@@ -193,7 +193,6 @@ locals {
 
 resource "google_compute_global_forwarding_rule" "forwarding_rules" {
   for_each              = local.vpc_config.subnetworks
-  provider              = google-beta
   project               = local.project_id
   name                  = "${var.name}-${each.key}"
   description           = var.description

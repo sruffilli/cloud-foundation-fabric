@@ -242,7 +242,6 @@ values:
     custom_metrics: []
     deletion_policy: DELETE
     description: Terraform managed.
-    dynamic_forwarding: []
     enable_cdn: null
     failover_policy: []
     ha_policy: []
@@ -259,7 +258,6 @@ values:
     region: europe-west8
     security_policy: projects/project-id/regions/europe-west8/securityPolicies/network-edge
     strong_session_affinity_cookie: []
-    subsetting: []
     timeouts: null
     tls_settings: []
   module.nlb.google_compute_region_health_check.default[0]:

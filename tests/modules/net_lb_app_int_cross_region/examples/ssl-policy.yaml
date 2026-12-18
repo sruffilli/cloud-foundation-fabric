@@ -70,7 +70,6 @@ values:
     timeouts: null
     tls_settings: []
   module.ilb-l7.google_compute_global_forwarding_rule.forwarding_rules["europe-west1"]:
-    allow_psc_global_access: null
     backend_service: null
     deletion_policy: DELETE
     description: Terraform managed.
@@ -90,7 +89,6 @@ values:
     subnetwork: subnet_self_link
     timeouts: null
   module.ilb-l7.google_compute_global_forwarding_rule.forwarding_rules["europe-west4"]:
-    allow_psc_global_access: null
     backend_service: null
     deletion_policy: DELETE
     description: Terraform managed.

@@ -65,7 +65,6 @@ locals {
 
 resource "google_compute_global_forwarding_rule" "default" {
   for_each              = local.subnetworks
-  provider              = google-beta
   project               = local.project_id
   name                  = "${var.name}-${each.key}"
   description           = var.description

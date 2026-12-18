@@ -87,7 +87,6 @@ values:
       labels: null
       node_selector: []
       revision: null
-      service_mesh: []
       session_affinity: null
       volumes: []
       vpc_access: []

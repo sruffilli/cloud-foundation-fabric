@@ -56,7 +56,6 @@ values:
       node_selector:
       - accelerator: nvidia-l4
       revision: null
-      service_mesh: []
       session_affinity: null
       volumes: []
       vpc_access: []

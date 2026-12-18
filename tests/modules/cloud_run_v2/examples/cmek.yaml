@@ -51,7 +51,6 @@ values:
       node_selector: []
       revision: null
       service_account: example-hello@test-cloudrun.iam.gserviceaccount.com
-      service_mesh: []
       session_affinity: null
       volumes: []
       vpc_access: []

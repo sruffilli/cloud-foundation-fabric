@@ -200,7 +200,6 @@ values:
     timeouts: null
     zone: europe-west8-c
   module.glb-test-0-redirect.google_compute_global_forwarding_rule.default[""]:
-    allow_psc_global_access: null
     description: Terraform managed.
     external_managed_backend_bucket_migration_state: null
     external_managed_backend_bucket_migration_testing_percentage: null
@@ -273,7 +272,6 @@ values:
     timeouts: null
     tls_settings: []
   module.glb-test-0.google_compute_global_forwarding_rule.default[""]:
-    allow_psc_global_access: null
     description: Terraform managed.
     external_managed_backend_bucket_migration_state: null
     external_managed_backend_bucket_migration_testing_percentage: null

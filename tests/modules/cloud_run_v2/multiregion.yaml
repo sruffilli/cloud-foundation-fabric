@@ -48,7 +48,6 @@ values:
         liveness_probe: []
         name: first
         readiness_probe: []
-        source_code: []
         volume_mounts: []
         working_dir: null
       encryption_key: null
@@ -59,7 +58,6 @@ values:
       node_selector: []
       revision: null
       service_account: test-run-multiregion@test-project.iam.gserviceaccount.com
-      service_mesh: []
       session_affinity: null
       volumes: []
       vpc_access: []
