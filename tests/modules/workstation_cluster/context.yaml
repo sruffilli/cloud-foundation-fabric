@@ -66,7 +66,6 @@ values:
     encryption_key:
     - kms_key: projects/dev-test-0/locations/europe-west8/keyRings/my-kr/cryptoKeys/my-key
       kms_key_service_account: kms-sa@dev-test-0.iam.gserviceaccount.com
-    idle_action: STOP
     idle_timeout: 1200s
     labels: null
     location: europe-west8

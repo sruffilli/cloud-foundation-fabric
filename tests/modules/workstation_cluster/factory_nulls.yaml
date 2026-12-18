@@ -58,7 +58,6 @@ values:
       goog-terraform-provisioned: 'true'
     enable_audit_agent: null
     encryption_key: []
-    idle_action: STOP
     idle_timeout: 1200s
     labels: null
     location: europe-west8
@@ -79,7 +78,6 @@ values:
       goog-terraform-provisioned: 'true'
     enable_audit_agent: null
     encryption_key: []
-    idle_action: STOP
     idle_timeout: 1200s
     labels: null
     location: europe-west8
